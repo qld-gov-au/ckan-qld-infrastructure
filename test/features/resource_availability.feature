@@ -89,7 +89,7 @@ Feature: Re-identification risk governance acknowledgement or Resource visibilit
         And I should see an element with xpath "//a[contains(@href, 'download') and contains(string(), 'Privacy assessment guidance')]"
 
         When I press the element with xpath "//button[string()='Update Resource']"
-        Then I should see an element with xpath "//th[string()='Request privacy assessment']/following-sibling::td[not(string())]"
+        Then I should see an element with xpath "//th[string()='Request privacy assessment']/following-sibling::td[contains(string(), '[blank]')]"
 
     Scenario: As an anonymous user, I can see resources without de-identified data
         Given "TestOrgEditor" as the persona

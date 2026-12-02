@@ -20,7 +20,7 @@ Feature: Dataset Schema
         And field "schema_url" should not be required
         And field "schema_json" should not be required
 
-        Then I should see an element with xpath "//div[@id="resource-schema-buttons"]/following::label[@for="field-validation_options"]"
+        Then I should see an element with xpath "//div[@id='resource-schema-buttons']/following::label[@for='field-validation_options']"
         And field "validation_options" should not be required
 
         Examples: roles
@@ -32,7 +32,7 @@ Feature: Dataset Schema
         Given "SysAdmin" as the persona
         When I log in
         And I create a dataset and resource with key-value parameters "schema_json=default" and "url=default"
-        Then I should see an element with xpath "//th[@class="dataset-label" and string()="Default data schema"]/following::a[string()="View Schema File"]"
-        Then I should see an element with xpath "//th[@class="dataset-label" and string()="Data schema validation options"]/following::td[@class="dataset-details" and string()="[blank]"]"
+        Then I should see an element with xpath "//th[@class='dataset-label' and string()='Default data schema']/following::a[string()='View Schema File']"
+        Then I should see an element with xpath "//th[@class='dataset-label' and string()='Data schema validation options']/following::td[@class='dataset-details' and string()='[blank]']"
         When I visit "api/action/package_show?id=$last_generated_name"
         Then I should see an element with xpath "//body/*[contains(string(), '"default_data_schema":')]"
