@@ -93,7 +93,9 @@ def field_contains_single_value(context, name, value, timeout=0):
 @then('the "{name}" field should contain within {timeout:d} seconds:')
 def field_contains_block_or_table(context, name, timeout=0):
     if context.table:
-        expected_items = [cell for row in context.table for cell in row]
+        expected_items = list(context.table.headings) + [
+            cell for row in context.table for cell in row
+        ]
     elif context.text is not None:
         expected_items = [context.text]
     else:

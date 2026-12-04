@@ -44,7 +44,7 @@ Feature: Resource validation
 
         When I click the link with text that contains "Test validation options"
         And I press the resource edit button
-        Then the "field-schema-json" field should contain:
+        Then the "validation_options" field should contain:
             | "headers": 1 |
 
         When I click the link with text that contains "Test validation options"
@@ -55,7 +55,7 @@ Feature: Resource validation
         Then I should see an element with xpath "//h1[contains(string(), 'Test validation options')]"
         When I click the link with text that contains "Test validation options"
         And I press the resource edit button
-        Then the "field-schema-json" field should contain:
+        Then the "validation_options" field should contain:
             | "delimiter": "," |
 
     Scenario: As an editor, I can create a resource with a valid CSV and see a success status
