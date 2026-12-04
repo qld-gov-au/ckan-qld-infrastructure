@@ -201,7 +201,7 @@ Feature: Theme customisations (Publications and OpenData)
         When I log in
         And I go to "/header.html"
         Then I should see an element with xpath "//ul[contains(@class, 'navbar-nav')]//a[contains(@href, '/dashboard') and contains(string(), 'Dashboard')]"
-        And I should see an element with xpath "//ul[contains(@class, 'navbar-nav')]//a[contains(@href, '/user/edit/') and contains(string(), 'Profile settings')]"
+        And I should see an element with xpath "//ul[contains(@class, 'navbar-nav')]//a[contains(@href, '/user/') and contains(@title, 'View profile')]"
         And I should see an element with xpath "//ul[contains(@class, 'navbar-nav')]//button[contains(string(), 'Log out')]"
         And I should not see "not found"
 
