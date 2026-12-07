@@ -78,7 +78,7 @@ extensions:
     CKANExtDataRequests: &CKANExtDataRequests
       shortname: "ckanext-datarequests"
       description: "CKAN Extension for Data Requests"
-      version: "2.2.1-qgov.16"
+      version: "2.2.1+qgov.17"
 
     CKANExtYTP: &CKANExtYTP
       shortname: "ckanext-ytp-comments"

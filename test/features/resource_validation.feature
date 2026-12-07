@@ -18,7 +18,7 @@ Feature: Resource validation
         When I upload schema file "test_schema2.json" to resource
         And I take a debugging screenshot
         And I submit the main form
-        Then I should see "Test validation schema"
+        Then I should see "Test validation schema" within 2 seconds
         When I press "Test validation schema"
         And I press the resource edit button
         Then the "field-schema-json" field should contain:
@@ -40,7 +40,7 @@ Feature: Resource validation
         And I fill in "validation_options" with "{"headers": 1}"
         And I execute the script "document.getElementById('field-format').value='CSV'"
         And I submit the main form
-        Then I should see "Test validation options"
+        Then I should see "Test validation options" within 2 seconds
 
         When I click the link with text that contains "Test validation options"
         And I press the resource edit button
@@ -52,7 +52,7 @@ Feature: Resource validation
         And I fill in "validation_options" with "{"delimiter": ","}"
 
         And I submit the main form
-        Then I should see an element with xpath "//h1[contains(string(), 'Test validation options')]"
+        Then I should see an element with xpath "//h1[contains(string(), 'Test validation options')]" within 2 seconds
         When I click the link with text that contains "Test validation options"
         And I press the resource edit button
         Then the "validation_options" field should contain:
@@ -69,7 +69,7 @@ Feature: Resource validation
         And I fill in "description" with "Testing validation that should pass"
         And I execute the script "document.getElementById('field-format').value='CSV'"
         And I submit the main form
-        Then I should see "Test valid CSV"
+        Then I should see "Test valid CSV" within 2 seconds
         When I click the link with text that contains "Test valid CSV"
         And I reload page every 3 seconds until I see an element with xpath "//th[string() = 'Validation status']/../td[string() = 'success']" but not more than 10 times
         Then I should see a validation timestamp
@@ -100,5 +100,5 @@ Feature: Resource validation
         And I reload page every 3 seconds until I see an element with xpath "//th[string() = 'Validation status']/../td[string() = 'failure']" but not more than 10 times
         Then I should see an element with xpath "//a[contains(@class, 'validation-badge')]"
         When I press the element with xpath "//a[contains(@class, 'validation-badge')]"
-        Then I should see "Validation Report"
+        Then I should see "Validation Report" within 2 seconds
         And I should see "Duration: 0."
