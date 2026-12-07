@@ -12,6 +12,7 @@ jobs:
   # Can't just deploy both apps in parallel as they can conflict on shared stacks
   deploy_OpenData:
     uses: ./.github/workflows/deploy.yml
+    secrets: inherit
     with:
       environment: DEV
       application: OpenData
@@ -20,6 +21,7 @@ jobs:
   deploy_Publications:
     needs: deploy_OpenData
     uses: ./.github/workflows/deploy.yml
+    secrets: inherit
     with:
       environment: DEV
       application: Publications
