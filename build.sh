@@ -184,7 +184,7 @@ flush_redis () {
 lint () {
     # Lint code.
     title 'Check for lint'
-    cli "flake8 ${@:-ckanext}" || \
+    cli "flake8 ${@:-bin}" || \
     [ "${ALLOW_LINT_FAIL:-0}" -eq 1 ]
 }
 
