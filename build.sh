@@ -192,20 +192,20 @@ copy_local_files () {
     # Update files from local repo.
     $DOCKER cp . $($DOCKER compose ps -q ckan):/srv/app/
     $DOCKER cp bin/ckan_cli $($DOCKER compose ps -q ckan):/usr/bin/
-    cli 'chmod -v u+x /usr/bin/ckan_cli "${APP_DIR}"/bin/*; cp -v .docker/ckan.ini $CKAN_INI'
+    cli 'chmod -v u+x /usr/bin/ckan_cli "${APP_DIR}"/bin/*; cp -v .docker/test-$VARS_TYPE.ini $CKAN_INI'
 }
 
 test_unit () {
     # Run unit tests.
     title 'Run unit tests'
-    cli 'pytest -vvv --ckan-ini=.docker/test.ini --cov=ckanext "${APP_DIR}"/ckanext --junit-xml=test/junit/results.xml' || \
+    cli 'pytest -vvv --ckan-ini=.docker/test-$VARS_TYPE.ini --cov=ckanext "${APP_DIR}"/ckanext --junit-xml=test/junit/results.xml' || \
     [ "${ALLOW_UNIT_FAIL:-0}" -eq 1 ]
 }
 
 test_unit_failed_rerun () {
     # Re-run only the unit tests that failed.
     title 'Re-run unit tests'
-    cli 'pytest -vvv --lf --ckan-ini=.docker/test.ini --cov=ckanext "${APP_DIR}"/ckanext --junit-xml=test/junit/results.xml' || \
+    cli 'pytest -vvv --lf --ckan-ini=.docker/test-$VARS_TYPE.ini --cov=ckanext "${APP_DIR}"/ckanext --junit-xml=test/junit/results.xml' || \
     [ "${ALLOW_UNIT_FAIL:-0}" -eq 1 ]
 }
 
