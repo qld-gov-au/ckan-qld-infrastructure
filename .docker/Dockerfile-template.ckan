@@ -36,7 +36,8 @@ RUN cd $SRC_DIR/ckan \
     && git remote set-url origin 'https://github.com/qld-gov-au/ckan.git' \
     && git fetch --tags origin {CKAN_GIT_VERSION}\
     && git reset --hard && git clean -f \
-    && git checkout '{CKAN_GIT_VERSION}'
+    && git checkout '{CKAN_GIT_VERSION}' \
+    && if (git symbolic-ref -q HEAD); then git pull; fi
 
 USER "$ORIGINAL_USER"
 

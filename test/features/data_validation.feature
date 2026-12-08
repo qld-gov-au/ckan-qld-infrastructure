@@ -25,7 +25,7 @@ Feature: Data Validation
         And I fill in link resource fields
         And I execute the script "document.getElementById('field-schema-upload').parentNode.parentNode.setAttribute('style', '')"
         And I attach the file "test-resource_schemea.json" to "schema_upload"
-        And I press "Finish"
+        And I submit the main form
         And I wait for 1 seconds
         And I press "Test Resource"
         And I press "View Schema File"

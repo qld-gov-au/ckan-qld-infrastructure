@@ -44,11 +44,10 @@ install_requirements () {
 install_requirements . dev-requirements requirements-dev
 EXTENSIONS_FILE=$APP_DIR/bin/extensions.yml $PYTHON $(dirname $0)/generate-ext-requirements.py
 install_requirements_file "/tmp/requirements-ext.txt"
-for extension in . `ls -d $SRC_DIR/ckanext-*`; do
+for extension in . `ls -d $SRC_DIR/ckan $SRC_DIR/ckanext-*`; do
     TOOL=uv install_requirements $extension requirements pip-requirements
 done
 
 install_requirements . dev-requirements requirements-dev
 
-. "${APP_DIR}"/bin/process-config.sh
 . "${APP_DIR}"/bin/deactivate

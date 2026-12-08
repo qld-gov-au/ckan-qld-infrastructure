@@ -54,7 +54,7 @@ extensions:
     CKANExtCSRFFilter: &CKANExtCSRFFilter
       shortname: "ckanext-csrf-filter"
       description: "CKAN Extension for preventing Cross-Site Request Forgery attacks"
-      version: "2.0.2"
+      version: "2.0.4"
 
     CKANExtOIDC: &CKANExtOIDC
       shortname: "ckanext-oidc-pkce"

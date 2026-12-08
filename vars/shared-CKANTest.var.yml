@@ -24,7 +24,7 @@ extensions:
       shortname: "ckanext-dcat"
       description: "CKAN Extension for DCAT"
       url: "https://github.com/ckan/ckanext-dcat.git"
-      version: "v2.4.1"
+      version: "v2.4.5"
 
     CKANExtScheming: &CKANExtScheming
       shortname: "ckanext-scheming"
@@ -38,17 +38,18 @@ extensions:
       url: "https://github.com/DataShades/ckanext-selfinfo.git"
       version: "v2.0.2"
 
+    CKANExtXLoader: &CKANExtXLoader
+      shortname: "ckanext-xloader"
+      description: "CKAN Express Loader Extension"
+      url: "https://github.com/ckan/ckanext-xloader.git"
+      version: "2.7.0"
+
     # Queensland Government
 
     CKANExtAuth: &CKANExtAuth
       shortname: "ckanext-auth"
       description: "CKAN Auth Extension"
       version: "v0.5.1-qgov.4"
-
-    CKANExtXLoader: &CKANExtXLoader
-      shortname: "ckanext-xloader"
-      description: "CKAN Express Loader Extension"
-      version: "2.4.0"
 
     CKANExtQGOV: &CKANExtQGOV
       shortname: "ckanext-qgov"
@@ -73,12 +74,12 @@ extensions:
     CKANExtDataQld: &CKANExtDataQld
       shortname: "ckanext-data-qld"
       description: "CKAN Extension for Queensland Government Open Data"
-      version: "9.1.0"
+      version: "9.1.2"
 
     CKANExtDataRequests: &CKANExtDataRequests
       shortname: "ckanext-datarequests"
       description: "CKAN Extension for Data Requests"
-      version: "2.2.1-qgov.16"
+      version: "2.2.1+qgov.17"
 
     CKANExtYTP: &CKANExtYTP
       shortname: "ckanext-ytp-comments"
@@ -93,7 +94,7 @@ extensions:
     CKANExtArchiver: &CKANExtArchiver
       shortname: "ckanext-archiver"
       description: "CKAN Extension for Archiving needed to support QA checks"
-      version: "2.1.1+qgov.21"
+      version: "2.1.1+qgov.22"
 
     CKANExtQa: &CKANExtQa
       shortname: "ckanext-qa"
@@ -108,7 +109,7 @@ extensions:
     CKANExtCSRFFilter: &CKANExtCSRFFilter
       shortname: "ckanext-csrf-filter"
       description: "CKAN Extension for preventing Cross-Site Request Forgery attacks"
-      version: "2.0.2"
+      version: "2.0.4"
 
     CKANExtValidationSchemaGenerator: &CKANExtValidationSchemaGenerator
       shortname: "ckanext-validation-schema-generator"
