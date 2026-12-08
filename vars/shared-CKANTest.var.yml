@@ -24,7 +24,7 @@ extensions:
       shortname: "ckanext-dcat"
       description: "CKAN Extension for DCAT"
       url: "https://github.com/ckan/ckanext-dcat.git"
-      version: "v2.4.1"
+      version: "v2.4.5"
 
     CKANExtScheming: &CKANExtScheming
       shortname: "ckanext-scheming"
