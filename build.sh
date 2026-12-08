@@ -81,8 +81,6 @@ up () {
     # Build and start Docker containers.
     title "Building and starting Docker containers"
     $DOCKER compose up -d "$@"
-    echo "Initialising database schema"
-    cli '"${APP_DIR}"/bin/init.sh'
     echo "Waiting for containers to start listening..."
     for i in `seq 1 60`; do
       if (cli "timeout 1 bash -c 'cat < /dev/null > /dev/tcp/ckan/5000'"); then
