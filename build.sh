@@ -81,8 +81,6 @@ up () {
     # Build and start Docker containers.
     title "Building and starting Docker containers"
     $DOCKER compose up -d "$@"
-    echo "Initialising database schema"
-    cli '"${APP_DIR}"/bin/init.sh'
     echo "Waiting for containers to start listening..."
     for i in `seq 1 60`; do
       if (cli "timeout 1 bash -c 'cat < /dev/null > /dev/tcp/ckan/5000'"); then
@@ -192,20 +190,20 @@ copy_local_files () {
     # Update files from local repo.
     $DOCKER cp . $($DOCKER compose ps -q ckan):/srv/app/
     $DOCKER cp bin/ckan_cli $($DOCKER compose ps -q ckan):/usr/bin/
-    cli 'chmod -v u+x /usr/bin/ckan_cli "${APP_DIR}"/bin/*; cp -v .docker/ckan.ini $CKAN_INI'
+    cli 'chmod -v u+x /usr/bin/ckan_cli "${APP_DIR}"/bin/*; cp -v .docker/test-$VARS_TYPE.ini $CKAN_INI'
 }
 
 test_unit () {
     # Run unit tests.
     title 'Run unit tests'
-    cli 'pytest -vvv --ckan-ini=.docker/test.ini --cov=ckanext "${APP_DIR}"/ckanext --junit-xml=test/junit/results.xml' || \
+    cli 'pytest -vvv --ckan-ini=.docker/test-$VARS_TYPE.ini --cov=ckanext "${APP_DIR}"/ckanext --junit-xml=test/junit/results.xml' || \
     [ "${ALLOW_UNIT_FAIL:-0}" -eq 1 ]
 }
 
 test_unit_failed_rerun () {
     # Re-run only the unit tests that failed.
     title 'Re-run unit tests'
-    cli 'pytest -vvv --lf --ckan-ini=.docker/test.ini --cov=ckanext "${APP_DIR}"/ckanext --junit-xml=test/junit/results.xml' || \
+    cli 'pytest -vvv --lf --ckan-ini=.docker/test-$VARS_TYPE.ini --cov=ckanext "${APP_DIR}"/ckanext --junit-xml=test/junit/results.xml' || \
     [ "${ALLOW_UNIT_FAIL:-0}" -eq 1 ]
 }
 
