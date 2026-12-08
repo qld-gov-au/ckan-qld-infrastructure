@@ -24,7 +24,7 @@ extensions:
       shortname: "ckanext-dcat"
       description: "CKAN Extension for DCAT"
       url: "https://github.com/ckan/ckanext-dcat.git"
-      version: "v2.4.1"
+      version: "v2.4.5"
 
     CKANExtScheming: &CKANExtScheming
       shortname: "ckanext-scheming"
@@ -38,17 +38,18 @@ extensions:
       url: "https://github.com/DataShades/ckanext-selfinfo.git"
       version: "v2.0.2"
 
+    CKANExtXLoader: &CKANExtXLoader
+      shortname: "ckanext-xloader"
+      description: "CKAN Express Loader Extension"
+      url: "https://github.com/ckan/ckanext-xloader.git"
+      version: "2.7.0"
+
     # Queensland Government
 
     CKANExtAuth: &CKANExtAuth
       shortname: "ckanext-auth"
       description: "CKAN Auth Extension"
       version: "v0.5.1-qgov.4"
-
-    CKANExtXLoader: &CKANExtXLoader
-      shortname: "ckanext-xloader"
-      description: "CKAN Express Loader Extension"
-      version: "2.4.0"
 
     CKANExtQGOV: &CKANExtQGOV
       shortname: "ckanext-qgov"
