@@ -36,7 +36,7 @@ common_stack: &common_stack
     EnableDataStore: "{{ enable_datastore | default('no') }}"
     SSMKey: "{{ SSMKey | default('') }}"
     DefaultEC2Key: "{{ global_ssm_vars['/config/CKAN/ec2KeyPair'] }}"
-    CookbookRevision: "{{ CookbookRevision | default('10.8.3') }}"
+    CookbookRevision: "{{ CookbookRevision | default('10.8.4') }}"
     LogBucketName: "{{ global_ssm_vars['/config/CKAN/s3LogsBucket'] }}"
     AttachmentsBucketName: "{{ environment_ssm_vars[ssm_app_prefix + '/s3AttachmentBucket'] }}"
     SolrSource: "{{ solr_url }}"
